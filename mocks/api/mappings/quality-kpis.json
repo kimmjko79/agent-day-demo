@@ -1,0 +1,18 @@
+{
+  "request": { "method": "GET", "url": "/quality/kpis" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "source": "모의 품질 기준",
+      "batchRisk": { "field": "defect_rate", "operator": "gte", "value": 3, "unit": "개/1,000개" },
+      "metrics": [
+        { "id": "batches", "name": "전체 배치", "aggregation": "count", "field": "id", "unit": "건", "risk": null },
+        { "id": "defect", "name": "평균 불량률", "aggregation": "avg", "field": "defect_rate", "unit": "개/1,000개", "risk": { "operator": "gte", "value": 3 } },
+        { "id": "quality", "name": "평균 품질 점수", "aggregation": "avg", "field": "quality_score", "unit": "점", "risk": { "operator": "lte", "value": 75 } },
+        { "id": "risk", "name": "위험 배치", "aggregation": "count", "field": "id", "unit": "건", "filter": { "field": "defect_rate", "operator": "gte", "value": 3 }, "risk": { "operator": "gte", "value": 1 } },
+        { "id": "volume", "name": "총 생산 수량", "aggregation": "sum", "field": "production_volume", "unit": "개", "risk": null }
+      ]
+    }
+  }
+}

@@ -9,6 +9,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
+      - quality_db_data:/var/lib/postgresql/data
       - ./db/init:/docker-entrypoint-initdb.d:ro
       - ./data:/data:ro
     healthcheck:
@@ -23,3 +24,6 @@ services:
       - "8080:8080"
     volumes:
       - ./mocks/api:/home/wiremock:ro
+
+volumes:
+  quality_db_data:
