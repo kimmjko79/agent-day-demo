@@ -1,0 +1,19 @@
+{
+  "name": "proto-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "app",
+    "ui"
+  ],
+  "scripts": {
+    "dev": "yarn --cwd app dev",
+    "build": "yarn --cwd app build",
+    "lint": "yarn --cwd app lint && yarn --cwd ui lint",
+    "check-types": "yarn --cwd app check-types && yarn --cwd ui check-types"
+  }
+}

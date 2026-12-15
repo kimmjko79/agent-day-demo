@@ -1,0 +1,25 @@
+# Mocks for every external system the app talks to (proto-build §4).
+services:
+  db:
+    image: postgres:17.12
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - ./data:/data:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  api:
+    image: wiremock/wiremock:3.13.2
+    command: ["--global-response-templating"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./mocks/api:/home/wiremock:ro
